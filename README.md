@@ -46,3 +46,6 @@ The main package also builds the `linker` and `asmstat` binaries. Maintainers
 can build verified source packages from a commit with `./scripts/package.sh`.
 See the [development and release guide](CONTRIBUTING.md), [changelog](CHANGELOG.md)
 and original [MIT](LICENSE) and [Apache-2.0](LICENSE-Apache) licenses.
+
+The [standalone verification record](docs/verification/2026-12-05-standalone.md)
+includes a tested Git dependency declaration and results from the packaged source.
