@@ -3,7 +3,7 @@
 Tested `47374e759c8272a21a35ef2fa76a787e22741eef` on Aster, Linux x64,
 with the pinned nightly and .NET SDK 10.0.404. Cargo commands ran sequentially
 through `/home/lain/.local/bin/cargo`. Builds used one or two compiler jobs.
-The public GitHub and Cargo registry destinations are unconfigured.
+Commands in the table refer to that revision. Current commands are in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 | Check | Command | Observation |
 | --- | --- | --- |

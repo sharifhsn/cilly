@@ -1,17 +1,17 @@
 # Developing cilly
 
-Start in a fresh clone with Git, Bash, rustup, Python 3.11 or later for packaging,
+Start in a fresh clone with Git, uv, rustup,
 and a .NET 10 SDK for execution tests. Rustup reads `rust-toolchain.toml` from
 the checkout. The build uses Cargo.lock. The library and linker build with
 `cargo build --locked`. A source checkout of either compiler is optional.
 
 ## Local checks
 
-Run `./scripts/check.sh` from the checkout. It checks formatting, builds the
-library and binaries, runs Rust tests and doctests, builds the API reference
+Run `uv run scripts/dev.py check` from the checkout. It checks formatting, runs the
+library and linker tests and doctests, builds the API reference
 and runs an external Rust crate that emits a DLL for a statically bound C#
 caller. The same command runs in CI on Linux x64. For just the managed check,
-run `./scripts/test-managed.sh`. Both scripts accept `CARGO` and `DOTNET` as
+run `uv run scripts/dev.py managed`. The tasks accept `CARGO` and `DOTNET` as
 executable paths. Set `DOTNET_ROOT` to the SDK directory to exercise the
 optional PE runtime tests when the SDK lives outside `~/.dotnet`.
 
@@ -36,12 +36,12 @@ optional PE runtime tests when the SDK lives outside `~/.dotnet`.
 1. Update the changelog, both package versions, the exact runtime-profile
    dependency in the root manifest, and the root and example lockfiles for the
    intended release. Commit the candidate.
-2. Run `./scripts/check.sh` and `./scripts/package.sh vVERSION` from that commit.
+2. Run `uv run scripts/dev.py check` and `uv run scripts/dev.py package vVERSION` from that commit.
    For a rehearsal at the current manifest version, omit the argument.
 3. Inspect `target/dist/`. It contains the Cargo-verified `cilly` and
    `cilly-runtime-profile` packages and a source archive of the commit. That
    archive includes the lockfile, toolchain pin, runtime profile, tests,
-   example and licenses. The packaging script uses a temporary workspace so
+   example and licenses. The packaging task uses a temporary workspace so
    Cargo can verify both packages before either appears in a registry.
 4. When a maintainer pushes a matching version tag to a GitHub remote, the
    workflow runs both checks and retains the archives as a workflow artifact.
