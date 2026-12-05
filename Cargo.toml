@@ -6,7 +6,7 @@ license = "MIT OR Apache-2.0"
 description = "Build, verify, optimize and emit managed .NET assemblies from Rust"
 keywords = ["dotnet", "cil", "compiler", "assembly"]
 categories = ["compilers"]
-include = ["/src/", "/tests/", "/README.md", "/LICENSE", "/LICENSE-Apache", "/rust-toolchain.toml"]
+include = ["/src/", "/tests/", "/examples/emit_dll.rs", "/docs/", "/CONTRIBUTING.md", "/CHANGELOG.md", "/README.md", "/LICENSE", "/LICENSE-Apache", "/rust-toolchain.toml"]
 [dependencies]
 serde = { version = "1.0.183", features = ["derive","rc"] }
 postcard = { version = "1.0.6", features = ["use-std"] }
@@ -19,5 +19,4 @@ cilly-runtime-profile = { version = "=0.1.1", path = "runtime-profile" }
 
 [[bin]]
 name = "linker"
-test = false
 bench = false

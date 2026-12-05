@@ -15,7 +15,7 @@ a checkout on Linux. The check builds and calls a DLL using only this repository
 ## Emit a DLL from Rust
 
 For sibling checkouts, add `cilly = { path = "../cilly" }` under your crate's
-`[dependencies]` and use the nightly in cilly's `rust-toolchain.toml`. The [example Rust crate](examples/managed-dll/src/main.rs)
+`[dependencies]` and use the nightly in cilly's `rust-toolchain.toml`. The [Rust example](examples/emit_dll.rs)
 builds a public static method returning `42`. Once its body is in the assembly,
 verification and emission take one call.
 
