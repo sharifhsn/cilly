@@ -418,7 +418,7 @@ mod capability_tests {
 
     fn options() -> export::ExportOptions {
         export::ExportOptions {
-            runtime: rust_dotnet_sdk_core::runtime::DotnetVersion::Net10,
+            runtime: cilly_runtime_profile::DotnetVersion::Net10,
             is_dll: true,
             assembly_name: "preflight-test".to_string(),
             public_module_full_name: None,

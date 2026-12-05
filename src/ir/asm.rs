@@ -5267,7 +5267,7 @@ fn add_deliberately_ill_typed_method(asm: &mut Assembly) -> MethodDefIdx {
 #[cfg(test)]
 fn test_pe_options(name: &str) -> super::pe_exporter::export::ExportOptions {
     super::pe_exporter::export::ExportOptions {
-        runtime: rust_dotnet_sdk_core::runtime::DotnetVersion::Net10,
+        runtime: cilly_runtime_profile::DotnetVersion::Net10,
         is_dll: true,
         assembly_name: name.to_string(),
         public_module_full_name: None,

@@ -16,8 +16,8 @@ pub const ASSEMBLY_ARTIFACT_VERSION: u16 = 11;
 const ASSEMBLY_ARTIFACT_V10_MAGIC: &[u8; 9] = b"CILLYAR10";
 const ASSEMBLY_ARTIFACT_V9_MAGIC: &[u8; 8] = b"CILLYAR9";
 
-/// Compatibility alias for the canonical runtime profile owned by the SDK crate.
-pub use rust_dotnet_sdk_core::runtime::DotnetVersion as DotnetRuntime;
+/// Compatibility alias for the canonical serialized runtime profile.
+pub use cilly_runtime_profile::DotnetVersion as DotnetRuntime;
 
 /// Immutable ABI choices that affect the IR emitted independently by each rustc process.
 ///

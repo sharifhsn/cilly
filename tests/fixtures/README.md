@@ -1,0 +1,1 @@
+The v11 fixture is the sole .bc member of the Rust rlib generated from weighted.rs by sharifhsn/rustc_codegen_clr at 0d4ef4414dd9fe0e300a7c502fd61e5a97454b84, before the extraction. The producer used nightly-2026-09-18, edition 2024, crate name weighted, panic=abort, overflow-checks=off, opt-level=1 and codegen-units=1. Keep these bytes as a compatibility input across updates.

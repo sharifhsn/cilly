@@ -1,0 +1,5 @@
+[toolchain]
+# Pinned: this tree is ported to (and verified on) this exact nightly. A bare "nightly" makes a
+# fresh checkout grab *today's* nightly, which almost never compiles a rustc_private backend
+# (see feasibility/PORT_NOTES.md for the re-port playbook when bumping).
+channel = "nightly-2026-09-18"
