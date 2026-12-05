@@ -1189,6 +1189,33 @@ impl Assembly {
         violations
     }
 
+    /// Verifies the assembly and returns a managed DLL image without debug symbols.
+    ///
+    /// Pass a simple assembly name such as `"Formulas"`. The module filename is
+    /// `Formulas.dll`. Supply the fully qualified CLR type name for methods on
+    /// [`Self::main_module`], or pass `None` to keep its default name.
+    /// The runtime selects the target framework assembly references.
+    ///
+    /// For a Portable PDB or custom module filename, use [`Self::verify_for_export`]
+    /// followed by [`ExportReadyAssembly::try_render_pe`].
+    pub fn emit_dll(
+        self,
+        runtime: crate::DotnetRuntime,
+        assembly_name: &str,
+        public_module_full_name: Option<&str>,
+    ) -> Result<Vec<u8>, PeEmissionError> {
+        let options = super::pe_exporter::export::ExportOptions {
+            runtime,
+            is_dll: true,
+            assembly_name: assembly_name.into(),
+            module_name: format!("{assembly_name}.dll"),
+            public_module_full_name: public_module_full_name.map(str::to_owned),
+            pdb_file_name: String::new(),
+        };
+        let (image, _) = self.verify_for_export()?.try_render_pe(&options)?;
+        Ok(image)
+    }
+
     /// Consumes this assembly and seals it for final emission.
     ///
     /// Unlike [`Self::typecheck`], this gate is unconditional: the diagnostic/escape-hatch
@@ -5369,6 +5396,18 @@ fn fnptr_legacy_api_does_not_guess_ignored_void_slots() {
 #[test]
 fn final_export_verification_accepts_clean_assembly() {
     assert!(Assembly::default().prepared().verify_for_export().is_ok());
+}
+
+#[test]
+fn emit_dll_reports_the_rejected_method() {
+    let mut asm = Assembly::default();
+    let invalid_method = add_deliberately_ill_typed_method(&mut asm);
+    let result = asm.emit_dll(crate::DotnetRuntime::Net10, "Invalid", None);
+    assert!(matches!(
+        result,
+        Err(PeEmissionError::Verification(VerificationFailure::Method { method, .. }))
+            if method == invalid_method
+    ));
 }
 
 #[test]
