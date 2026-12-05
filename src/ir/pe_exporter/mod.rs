@@ -1,9 +1,8 @@
 //! Direct ECMA-335 PE emission — writes the final `.dll`/`.exe` (and Portable PDB)
 //! straight from the interned IR, with no textual `.il` and no external `ilasm`.
 //!
-//! Design, construct inventory, phasing, and validation strategy: `docs/PE_EMISSION_PLAN.md`.
-//! The direct writer is the product path. The [`il_exporter`](super::il_exporter) remains a
-//! compatibility/debug fallback; both paths share the same interned IR and verifier.
+//! Library clients can emit a verified DLL with [`crate::Assembly::emit_dll`] or
+//! select PE and PDB options with [`crate::ExportReadyAssembly::try_render_pe`].
 //!
 //! Layout of the writer (each stage is independently unit-tested):
 //! * [`crate::ir::pe_exporter::heaps`] — the four metadata heaps (`#Strings`, `#Blob`, `#GUID`, `#US`), interned + deduped.

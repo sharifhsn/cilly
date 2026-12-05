@@ -1998,9 +1998,9 @@ mod tests {
     /// below shares this guard (`eprintln!` + early return, not a failure, so the suite stays
     /// green on a machine with no .NET SDK installed, per the task's original guard).
     fn dotnet_host() -> Option<(String, String)> {
-        let dotnet_root = std::env::var("HOME")
-            .map(|h| format!("{h}/.dotnet"))
-            .unwrap_or_default();
+        let dotnet_root = std::env::var("DOTNET_ROOT")
+            .or_else(|_| std::env::var("HOME").map(|h| format!("{h}/.dotnet")))
+            .ok()?;
         let dotnet_bin = format!("{dotnet_root}/dotnet");
         std::path::Path::new(&dotnet_bin)
             .exists()

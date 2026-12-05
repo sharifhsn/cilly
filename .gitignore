@@ -1,1 +1,3 @@
-/target/
+target/
+/examples/managed-dll/caller/bin/
+/examples/managed-dll/caller/obj/

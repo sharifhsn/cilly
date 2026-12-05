@@ -1,0 +1,31 @@
+use cilly::{
+    Access, Assembly, BasicBlock, CILRoot, Const, DotnetRuntime, Int, MethodDef, Type,
+    cilnode::MethodKind,
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut asm = Assembly::default();
+    let owner = asm.main_module();
+    let signature = asm.sig([], Type::Int(Int::I32));
+    let answer = asm.alloc_node(Const::I32(42));
+    let ret = asm.alloc_root(CILRoot::Ret(answer));
+    let method = MethodDef::from_blocks(
+        Access::Public,
+        owner,
+        "Answer",
+        signature,
+        MethodKind::Static,
+        vec![BasicBlock::new(vec![ret], 0, None)],
+        vec![],
+        vec![],
+        &mut asm,
+    );
+    asm.new_method(method);
+
+    let image = asm.emit_dll(DotnetRuntime::Net10, "Formulas", Some("Demo.Api"))?;
+    let output = std::env::args_os()
+        .nth(1)
+        .unwrap_or_else(|| "Formulas.dll".into());
+    std::fs::write(output, image)?;
+    Ok(())
+}

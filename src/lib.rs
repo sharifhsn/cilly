@@ -1,3 +1,7 @@
+//! Construct managed assemblies with [`Assembly`], check their CIL and emit a DLL
+//! with [`Assembly::emit_dll`]. Use [`Assembly::verify_for_export`] and
+//! [`ExportReadyAssembly::try_render_pe`] for custom PE or Portable PDB output.
+//! The [`artifact`] module reads and writes versioned IR for separate compilation.
 #![allow(clippy::module_name_repetitions)]
 #![feature(iter_intersperse, pattern)]
 

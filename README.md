@@ -4,40 +4,29 @@ Rust library and linker for constructing, checking, optimizing and emitting .NET
 
 Extracted from the cilly directory in sharifhsn/rustc_codegen_clr at `0d4ef4414dd9fe0e300a7c502fd61e5a97454b84`, preserving its path history and original MIT and Apache license files. The serialized runtime profile was moved verbatim from the SDK core at that revision. Its variant order is part of artifact ABI version 11.
 
-Build the library and linker with `cargo build --locked`; run the library checks with `cargo test --locked --lib`. The checkout pins the compiler nightly. Consumers can use the cilly crate from this repository as a Git or path dependency.
+## Build and test
+
+Build the library and linker with `cargo build --locked`; run the library checks with `cargo test --locked --lib`. The checkout pins the compiler nightly. Consumers can use the cilly crate from this repository as a Git or path dependency. For a Git dependency, pin the full commit with Cargo's `rev` field.
+
+Run `./scripts/check.sh` with the pinned Rust toolchain and a .NET 10 SDK to test
+a checkout on Linux. The check builds and calls a DLL using only this repository.
+`cargo doc --locked --no-deps --lib --open` opens the Rust API reference.
 
 ## Emit a DLL from Rust
 
 For sibling checkouts, add `cilly = { path = "../cilly" }` under your crate's
-`[dependencies]` and use the nightly in cilly's `rust-toolchain.toml`. This Rust
-program writes a .NET 10 library exposing `Demo.Api.Answer()` to C#.
+`[dependencies]` and use the nightly in cilly's `rust-toolchain.toml`. The [example Rust crate](examples/managed-dll/src/main.rs)
+builds a public static method returning `42`. Once its body is in the assembly,
+verification and emission take one call.
 
 ```rust
-use cilly::{
-    Access, Assembly, BasicBlock, CILRoot, Const, DotnetRuntime, Int, MethodDef, Type,
-    cilnode::MethodKind,
-};
-
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut asm = Assembly::default();
-    let owner = asm.main_module();
-    let signature = asm.sig([], Type::Int(Int::I32));
-    let answer = asm.alloc_node(Const::I32(42));
-    let ret = asm.alloc_root(CILRoot::Ret(answer));
-    let method = MethodDef::from_blocks(
-        Access::Public, owner, "Answer", signature, MethodKind::Static,
-        vec![BasicBlock::new(vec![ret], 0, None)], vec![], vec![], &mut asm,
-    );
-    asm.new_method(method);
-
-    let image = asm.emit_dll(DotnetRuntime::Net10, "Formulas", Some("Demo.Api"))?;
-    std::fs::write("Formulas.dll", image)?;
-    Ok(())
-}
+let image = asm.emit_dll(DotnetRuntime::Net10, "Formulas", Some("Demo.Api"))?;
+std::fs::write("Formulas.dll", image)?;
 ```
 
-Reference `Formulas.dll` in a .NET 10 project and call
-`Console.WriteLine(Demo.Api.Answer())` to print `42`. The assembly name determines
+Run `./scripts/test-managed.sh` to build that crate, compile a C# project
+referencing its DLL, and execute `Demo.Api.Answer()`. It prints
+`Demo.Api.Answer() = 42`. The assembly name determines
 the DLL's metadata identity and module filename. The optional type name exposes
 methods defined on cilly's main module under that name.
 
@@ -49,3 +38,11 @@ handle those failures. For debug symbols or a custom module filename, use
 
 The [external consumer checks](docs/verification/2026-12-04-emit-dll.md) cover this
 example, Imre's C# caller and the Rust backend's frozen v11 artifact.
+
+## Project
+
+The repository ships two Rust packages, `cilly` and `cilly-runtime-profile`.
+The main package also builds the `linker` and `asmstat` binaries. Maintainers
+can build verified source packages from a commit with `./scripts/package.sh`.
+See the [development and release guide](CONTRIBUTING.md), [changelog](CHANGELOG.md)
+and original [MIT](LICENSE) and [Apache-2.0](LICENSE-Apache) licenses.
