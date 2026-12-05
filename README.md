@@ -53,5 +53,5 @@ with `cargo doc --locked --no-deps --lib --open`.
 
 The `cilly-runtime-profile` crate contains the runtime enum shared with the
 backend. Its serialized order is part of artifact ABI v11. See the
-[contribution and release guide](CONTRIBUTING.md), [changelog](CHANGELOG.md)
+[project roadmap](docs/ROADMAP.md), [contribution and release guide](CONTRIBUTING.md), [changelog](CHANGELOG.md)
 and [consumer verification results](docs/verification/2026-12-05-standalone.md).
