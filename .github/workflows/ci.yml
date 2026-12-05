@@ -11,6 +11,10 @@ on:
         description: Verify and retain the release archives
         type: boolean
         default: false
+      portability:
+        description: Run the external Rust and C# smoke test on arm64
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,3 +53,30 @@ jobs:
           name: cilly-packages
           path: target/dist/
           if-no-files-found: error
+  portability:
+    if: github.event_name == 'workflow_dispatch' && inputs.portability
+    name: ${{ matrix.os }} / Rust and .NET
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Record native host and toolchains
+        run: |
+          uname -sm
+          rustc -vV
+          dotnet --info
+      - name: Call the emitted DLL from C#
+        run: uv run scripts/dev.py managed

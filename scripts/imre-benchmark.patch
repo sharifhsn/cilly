@@ -1,0 +1,76 @@
+--- a/compile_graph.rs
++++ b/compile_graph.rs
+@@ -11 +11,10 @@
+-    let image = imre_compiler::managed_graph::compile(entry, root, name)?;
++    let mut image = Vec::new();
++    let repeats = env::var("CILLY_BENCH_REPEATS").ok()
++        .map(|value| value.parse::<usize>()).transpose()?.unwrap_or(1);
++    for _ in 0..repeats {
++        let next = imre_compiler::managed_graph::compile(entry, root, name)?;
++        if !image.is_empty() && image != next {
++            return Err("emitted bytes changed between iterations".into());
++        }
++        image = next;
++    }
+--- a/managed_graph.rs
++++ b/managed_graph.rs
+@@ -43,0 +44 @@
++    let start = std::time::Instant::now();
+@@ -118,5 +119,12 @@
+-    let (image, _) = asm
+-        .verify_for_export()
+-        .map_err(|e| e.to_string())?
+-        .try_render_pe(&options)
+-        .map_err(|e| e.to_string())?;
++    let constructed = std::time::Instant::now();
++    let ready = asm.verify_for_export().map_err(|e| e.to_string())?;
++    let verified = std::time::Instant::now();
++    let (image, _) = ready.try_render_pe(&options).map_err(|e| e.to_string())?;
++    let rendered = std::time::Instant::now();
++    eprintln!(
++        "{} {} {} {}",
++        (constructed - start).as_nanos(),
++        (verified - constructed).as_nanos(),
++        (rendered - verified).as_nanos(),
++        image.len(),
++    );
+--- a/graph-probe/Program.cs
++++ b/graph-probe/Program.cs
+@@ -27,0 +28,37 @@
++if (args.Length == 2 && args[1] == "--warm")
++{
++    const int initialCalls = 5000;
++    const int callsPerBatch = 10000;
++    const int batches = 10;
++    using var sample = JsonDocument.Parse(Console.In.ReadToEnd());
++    var row = sample.RootElement;
++    var method = api.GetMethod(row[0].GetString()!, BindingFlags.Public | BindingFlags.Static)!;
++    Func<object?> invoke;
++    if (row.GetArrayLength() == 2)
++    {
++        var target = method.CreateDelegate<Func<object, object?>>();
++        var text = row[1].GetString()!;
++        invoke = () => target(text);
++    }
++    else
++    {
++        var target = method.CreateDelegate<Func<object, object, object, object?>>();
++        var reference = Samples(row[1]);
++        var observed = Samples(row[2]);
++        object threshold = Integer(row[3]);
++        invoke = () => target(reference, observed, threshold);
++    }
++    object? value = null;
++    for (int i = 0; i < initialCalls; i++)
++        value = invoke();
++    for (int batch = 0; batch < batches; batch++)
++    {
++        long start = System.Diagnostics.Stopwatch.GetTimestamp();
++        for (int i = 0; i < callsPerBatch; i++)
++            value = invoke();
++        var elapsed = System.Diagnostics.Stopwatch.GetElapsedTime(start);
++        Console.WriteLine(elapsed.TotalNanoseconds / callsPerBatch);
++    }
++    Console.WriteLine(JsonSerializer.Serialize(Output(value)));
++    return;
++}
