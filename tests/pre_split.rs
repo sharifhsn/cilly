@@ -11,9 +11,7 @@ fn reads_pre_split_v11() {
     let reopened = decode_assembly_artifact(&reencoded).unwrap();
     assert_eq!(reopened.abi_config(), artifact.abi_config());
     let asm = reopened.assembly();
-    assert!(
-        asm.method_defs()
-            .values()
-            .any(|method| &asm[method.name()] == "weighted")
-    );
+    assert!(asm.method_defs().values().any(
+        |method| &asm[method.name()] == "weighted" && *method.access() == cilly::Access::Extern
+    ));
 }
