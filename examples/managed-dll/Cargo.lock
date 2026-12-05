@@ -45,11 +45,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
-name = "cilly"
+name = "cilly-net"
 version = "0.1.1"
 dependencies = [
  "ar",
- "cilly-runtime-profile",
+ "cilly-net-runtime-profile",
  "fxhash",
  "hashbrown",
  "postcard",
@@ -59,7 +59,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "cilly-runtime-profile"
+name = "cilly-net-runtime-profile"
 version = "0.1.1"
 dependencies = [
  "serde",
@@ -205,7 +205,7 @@ dependencies = [
 name = "managed-dll-example"
 version = "0.0.0"
 dependencies = [
- "cilly",
+ "cilly-net",
 ]
 
 [[package]]

@@ -15,12 +15,13 @@ and the original [MIT](LICENSE) and [Apache-2.0](LICENSE-Apache) license texts.
 
 ## Emit a DLL
 
-Use the nightly pinned in `rust-toolchain.toml`. A Rust client can select a
-revision of this repository in its `Cargo.toml`.
+Use the nightly pinned in `rust-toolchain.toml`. The Cargo package name is
+`cilly-net` and the Rust library is imported as `cilly`. Once version 0.1.1
+is published, a client can declare this dependency.
 
 ```toml
 [dependencies]
-cilly = { git = "https://github.com/sharifhsn/cilly", rev = "47374e759c8272a21a35ef2fa76a787e22741eef" }
+cilly = { package = "cilly-net", version = "0.1.1" }
 ```
 
 The [Rust example](examples/emit_dll.rs) defines a public static method and
@@ -51,7 +52,7 @@ Build the library and binaries with `cargo build --locked`. Run the same
 checks as CI with `uv run scripts/dev.py check`. Generate the API reference
 with `cargo doc --locked --no-deps --lib --open`.
 
-The `cilly-runtime-profile` crate contains the runtime enum shared with the
+The `cilly-net-runtime-profile` crate contains the runtime enum shared with the
 backend. Its serialized order is part of artifact ABI v11. See the
 [contribution and release guide](CONTRIBUTING.md), [changelog](CHANGELOG.md)
 and [consumer verification results](docs/verification/2026-12-05-standalone.md).

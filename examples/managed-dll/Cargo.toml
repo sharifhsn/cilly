@@ -9,6 +9,6 @@ name = "managed-dll-example"
 path = "../emit_dll.rs"
 
 [dependencies]
-cilly = { path = "../.." }
+cilly = { package = "cilly-net", path = "../.." }
 
 [workspace]

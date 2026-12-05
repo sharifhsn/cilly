@@ -38,8 +38,8 @@ optional PE runtime tests when the SDK lives outside `~/.dotnet`.
    intended release. Commit the candidate.
 2. Run `uv run scripts/dev.py check` and `uv run scripts/dev.py package vVERSION` from that commit.
    For a rehearsal at the current manifest version, omit the argument.
-3. Inspect `target/dist/`. It contains the Cargo-verified `cilly` and
-   `cilly-runtime-profile` packages and a source archive of the commit. That
+3. Inspect `target/dist/`. It contains the Cargo-verified `cilly-net` and
+   `cilly-net-runtime-profile` packages and a source archive of the commit. That
    archive includes the lockfile, toolchain pin, runtime profile, tests,
    example and licenses. The packaging task uses a temporary workspace so
    Cargo can verify both packages before either appears in a registry.
