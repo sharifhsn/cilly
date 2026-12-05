@@ -5,6 +5,7 @@
 """Run cilly's developer tasks with uv run scripts/dev.py."""
 
 import argparse
+import hashlib
 import os
 import shutil
 import subprocess
@@ -69,9 +70,19 @@ def package(tag: str | None) -> None:
             "-o", archive, rev)
         dist = TARGET / "dist"
         dist.mkdir(exist_ok=True)
-        for artifact in [*sorted((build / "package").glob("*.crate")), archive]:
+        artifacts = [archive]
+        for crate in ("cilly", "cilly-runtime-profile"):
+            artifacts.append(build / "package" / f"{crate}-{version}.crate")
+        checksums = []
+        for artifact in artifacts:
             shutil.copy2(artifact, dist / artifact.name)
+            with artifact.open("rb") as file:
+                digest = hashlib.file_digest(file, "sha256").hexdigest()
+            checksums.append(f"{digest}  {artifact.name}\n")
             print(dist / artifact.name)
+        manifest = dist / f"cilly-{version}.sha256"
+        manifest.write_text("".join(checksums), encoding="ascii", newline="\n")
+        print(manifest)
 
 
 if __name__ == "__main__":

@@ -20,11 +20,11 @@ revision of this repository in its `Cargo.toml`.
 
 ```toml
 [dependencies]
-cilly = { git = "https://github.com/sharifhsn/cilly", rev = "47374e759c8272a21a35ef2fa76a787e22741eef" }
+cilly = { git = "https://github.com/sharifhsn/cilly", rev = "fc86ac2f7da10d99779e9472e1f20991164e2352" }
 ```
 
-The [Rust example](examples/emit_dll.rs) defines a public static method and
-writes the verified image to disk.
+The [Rust example](examples/emit_dll.rs) defines public static methods,
+including a forward call, and writes the verified image to disk.
 
 ```rust
 let image = asm.emit_dll(DotnetRuntime::Net10, "Formulas", Some("Demo.Api"))?;
@@ -53,5 +53,6 @@ with `cargo doc --locked --no-deps --lib --open`.
 
 The `cilly-runtime-profile` crate contains the runtime enum shared with the
 backend. Its serialized order is part of artifact ABI v11. See the
-[project roadmap](docs/ROADMAP.md), [contribution and release guide](CONTRIBUTING.md), [changelog](CHANGELOG.md)
+[library contract](docs/library-contract.md), [project roadmap](docs/ROADMAP.md),
+[contribution and release guide](CONTRIBUTING.md), [changelog](CHANGELOG.md)
 and [consumer verification results](docs/verification/2026-12-05-standalone.md).

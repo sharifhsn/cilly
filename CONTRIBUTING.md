@@ -38,13 +38,16 @@ optional PE runtime tests when the SDK lives outside `~/.dotnet`.
    intended release. Commit the candidate.
 2. Run `uv run scripts/dev.py check` and `uv run scripts/dev.py package vVERSION` from that commit.
    For a rehearsal at the current manifest version, omit the argument.
-3. Inspect `target/dist/`. It contains the Cargo-verified `cilly` and
-   `cilly-runtime-profile` packages and a source archive of the commit. That
-   archive includes the lockfile, toolchain pin, runtime profile, tests,
-   example and licenses. The packaging task uses a temporary workspace so
-   Cargo can verify both packages before either appears in a registry.
+3. Inspect `target/dist/`. Verify the three archives listed in
+   `cilly-VERSION.sha256` with `sha256sum -c cilly-VERSION.sha256` from that
+   directory. The Cargo-verified `cilly` and `cilly-runtime-profile`
+   packages carry the candidate commit in `.cargo_vcs_info.json`. The source
+   archive of the same commit contains the lockfiles, toolchain pin, runtime
+   profile, tests, example and licenses. The packaging task uses a temporary
+   workspace so Cargo can verify both packages before a registry publication.
 4. When a maintainer pushes a matching version tag to a GitHub remote, the
    workflow runs both checks and retains the archives as a workflow artifact.
-   A maintainer can attach those archives to a release. If distributing
-   through a Cargo registry, publish the runtime profile first and then cilly
+   Attach the three archives and their checksum manifest to the GitHub release.
+   Consumers can pin the release tag directly as a Git dependency. For a later
+   Cargo registry release, publish the runtime profile first and then cilly
    after its exact dependency version resolves.
