@@ -46,3 +46,6 @@ succeed. Match `PeEmissionError::Verification` or `PeEmissionError::Target` to
 handle those failures. For debug symbols or a custom module filename, use
 `Assembly::verify_for_export` and `ExportReadyAssembly::try_render_pe` with
 `pe_exporter::export::ExportOptions`.
+
+The [external consumer checks](docs/verification/2026-12-04-emit-dll.md) cover this
+example, Imre's C# caller and the Rust backend's frozen v11 artifact.
