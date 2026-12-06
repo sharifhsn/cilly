@@ -34,6 +34,24 @@ The milestones below use upstream Imre `c5e6864` and imre-dotnet `1bc6b25` as th
 
 To reproduce from that local trial commit with initialized dependencies, run `./build.sh` and then `python3 -B verify.py` with `DOTNET` set to the .NET 10 executable. The original consumer branches retain their pins. The subsequent graph trial completed the in-memory and application milestones listed above.
 
+## Shipping managed telemetry
+
+The unchanged telemetry app already passes its upstream differential suite
+on Linux x86-64. The trial runs the emitted DLL through `GraphProbe` with
+`Imre.Managed.dll`. The remaining app work is to make that result installable
+and maintainable through Imre’s normal compiler and release path.
+
+| Order | Owner and work | Acceptance |
+| --- | --- | --- |
+| 1. Compile from the supported CLI | **Imre adapter** exposes a managed output option through its supported build command. It resolves the module root, emits the unchanged telemetry package, and reports failures through the compiler’s diagnostics. | A fresh checkout builds the app with one documented command. An unsupported or invalid input identifies the source and exits without leaving a fresh DLL. |
+| 2. Ship a runnable app | **Imre adapter and managed runtime** package a normal .NET entry point, application DLL, runtime support and required .NET configuration. Pass through arguments, stdout, stderr and process exit status. | From a clean directory, run the shipped command in `report`, `alert`, `within` and `latest` modes. The published sample prints `OK` and `60` and produces the expected report. |
+| 3. Gate the shipped command | **Imre CI** runs the existing telemetry validator against the packaged command. **Cilly** owns any demonstrated PE emission or verifier defect. | The shipped command passes the same 258 cases plus `/dev/full` where available. Compare status, streams, report bytes and filesystem effects with CPython and native Imre. Record native execution on every host advertised for the app. |
+| 4. Document and release | **Imre** documents toolchain, install and run commands, and the supported app surface. Check source-linked diagnostics and Portable PDBs when promising source-level debugging. | The published artifacts can be downloaded into a fresh directory and run using only the documented prerequisites. |
+
+For a public C# library API, stabilize the strongly typed sample and summary
+types as a separate deliverable. The telemetry command only needs a stable
+process interface. [Current telemetry evidence and commands](verification/2026-12-05-telemetry-graph.md)
+
 ## Shipping the library
 
 These deliverables can advance alongside the adapter. A first cilly release can ship once the current library contract and release evidence are ready. It need not wait for the whole telemetry application.

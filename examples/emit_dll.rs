@@ -42,7 +42,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
     asm.new_method(identity);
 
-    let image = asm.emit_dll(DotnetRuntime::Net10, "Formulas", Some("Demo.Api"))?;
+    let image = asm.emit_dll(DotnetRuntime::Net11, "Formulas", Some("Demo.Api"))?;
     let output = std::env::args_os()
         .nth(1)
         .unwrap_or_else(|| "Formulas.dll".into());

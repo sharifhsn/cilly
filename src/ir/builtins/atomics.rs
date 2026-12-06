@@ -196,7 +196,7 @@ pub fn emulate_subword_xchng(asm: &mut Assembly, patcher: &mut MissingMethodPatc
 /// * Page-boundary hazard: the address is aligned DOWN to its containing 32-bit word, so up to 3
 ///   bytes before the target byte are touched. A naturally-aligned `u8`/`u16` atomic is always
 ///   contained within one word (Rust requires natural alignment), so the aligned-down word stays in
-///   the same allocation in practice — but the general caveat stands. Public .NET 10 artifacts do
+///   the same allocation in practice — but the general caveat stands. Public .NET 11 artifacts do
 ///   not register this isolated legacy fallback.
 pub fn emulate_subword_cmp_xchng(
     asm: &mut Assembly,
@@ -518,7 +518,7 @@ fn generate_atomic(
     );
 }
 
-/// Registers the fallback-only atomics required by the legacy Unity artifact ABI. Public .NET 10
+/// Registers the fallback-only atomics required by the legacy Unity artifact ABI. Public .NET 11
 /// codegen uses native sub-word `Interlocked.Exchange`/`CompareExchange` overloads and therefore
 /// never references these helpers.
 fn generate_legacy_subword_fallbacks(asm: &mut Assembly, patcher: &mut MissingMethodPatcher) {

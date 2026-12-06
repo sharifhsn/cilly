@@ -268,7 +268,7 @@ fn float_unop_lane(
         Float::F64 => (ClassRef::math(asm), Type::Float(Float::F64)),
         other => todo!("simd float {method} on {other:?}"),
     };
-    // .NET 10 exposes `Exp2` on the primitive floating-point value types (`Single`/`Double` /
+    // .NET 11 exposes `Exp2` on the primitive floating-point value types (`Single`/`Double` /
     // `Half`), while the corresponding `MathF.Exp2`/`Math.Exp2` method is absent from the runtime
     // shipped with the pinned SDK.  Select the primitive declaring type for this one API to avoid
     // emitting a metadata reference that resolves only against the reference pack.

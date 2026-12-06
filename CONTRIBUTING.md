@@ -1,7 +1,7 @@
 # Developing cilly
 
 Start in a fresh clone with Git, uv, rustup,
-and a .NET 10 SDK for execution tests. Rustup reads `rust-toolchain.toml` from
+and a .NET 11 SDK for execution tests. Rustup reads `rust-toolchain.toml` from
 the checkout. The build uses Cargo.lock. The library and linker build with
 `cargo build --locked`. A source checkout of either compiler is optional.
 

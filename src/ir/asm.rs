@@ -5294,7 +5294,7 @@ fn add_deliberately_ill_typed_method(asm: &mut Assembly) -> MethodDefIdx {
 #[cfg(test)]
 fn test_pe_options(name: &str) -> super::pe_exporter::export::ExportOptions {
     super::pe_exporter::export::ExportOptions {
-        runtime: cilly_runtime_profile::DotnetVersion::Net10,
+        runtime: cilly_runtime_profile::DotnetVersion::Net11,
         is_dll: true,
         assembly_name: name.to_string(),
         public_module_full_name: None,
@@ -5402,7 +5402,7 @@ fn final_export_verification_accepts_clean_assembly() {
 fn emit_dll_reports_the_rejected_method() {
     let mut asm = Assembly::default();
     let invalid_method = add_deliberately_ill_typed_method(&mut asm);
-    let result = asm.emit_dll(crate::DotnetRuntime::Net10, "Invalid", None);
+    let result = asm.emit_dll(crate::DotnetRuntime::Net11, "Invalid", None);
     assert!(matches!(
         result,
         Err(PeEmissionError::Verification(VerificationFailure::Method { method, .. }))

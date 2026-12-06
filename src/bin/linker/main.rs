@@ -832,14 +832,14 @@ mod linker_config_tests {
 
         let error = effective_abi_config(Some(artifact), process).unwrap_err();
         let diagnostic = error.to_string();
-        assert!(diagnostic.contains("dotnet_runtime: expected Net10, found UnityNetStandard21"));
+        assert!(diagnostic.contains("dotnet_runtime: expected Net11, found UnityNetStandard21"));
         assert!(diagnostic.contains("no_unwind: expected false, found true"));
     }
 
     #[test]
     fn all_legacy_inputs_use_the_linker_process_snapshot() {
         let process = ArtifactAbiConfig::default()
-            .with_dotnet_runtime(DotnetRuntime::Net10)
+            .with_dotnet_runtime(DotnetRuntime::Net11)
             .with_no_unwind(true);
 
         assert_eq!(

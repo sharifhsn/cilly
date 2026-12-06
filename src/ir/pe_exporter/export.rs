@@ -1526,7 +1526,7 @@ mod tests {
         let mut asm = Assembly::default();
         let _ = asm.main_module();
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: true,
             assembly_name: "export_pe_smoke".to_string(),
             public_module_full_name: None,
@@ -1553,7 +1553,7 @@ mod tests {
             super::super::MAIN_MODULE_METHOD_PARTITION_SIZE + 1,
         );
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: true,
             assembly_name: "export_pe_partitioning".to_string(),
             public_module_full_name: None,
@@ -1708,7 +1708,7 @@ mod tests {
     #[test]
     fn cached_metadata_lookups_preserve_byte_identical_pe_and_pdb_output() {
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: true,
             assembly_name: "cached_metadata_lookups".to_string(),
             public_module_full_name: None,
@@ -1738,7 +1738,7 @@ mod tests {
     fn export_pe_hand_built_hello_world_has_an_entry_point_token() {
         let mut asm = build_hello_world_assembly();
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_hello".to_string(),
             public_module_full_name: None,
@@ -1851,7 +1851,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_pdb".to_string(),
             public_module_full_name: None,
@@ -2007,7 +2007,7 @@ mod tests {
             .then_some((dotnet_root, dotnet_bin))
     }
 
-    /// Writes `image` (+ a minimal net8.0 `runtimeconfig.json`, mirroring
+    /// Writes `image` (+ a minimal net11.0 `runtimeconfig.json`, mirroring
     /// `il_exporter::get_runtime_config`'s shape without depending on that module — the hard
     /// constraint that `pe_exporter` must not import `il_exporter`) to `<scratch>/<name>.dll` and
     /// runs it under the real `dotnet` host, returning `(stdout, stderr, success)`. Shared by
@@ -2041,10 +2041,10 @@ mod tests {
 
         let runtimeconfig = r#"{
   "runtimeOptions": {
-    "tfm": "net8.0",
+    "tfm": "net11.0",
     "framework": {
       "name": "Microsoft.NETCore.App",
-      "version": "8.0.0"
+      "version": "11.0.0"
     },
     "rollForward": "LatestMajor"
   }
@@ -2074,7 +2074,7 @@ mod tests {
 
         let mut asm = build_hello_world_assembly();
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_hello".to_string(),
             public_module_full_name: None,
@@ -2176,7 +2176,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_pdb_throw".to_string(),
             public_module_full_name: None,
@@ -2269,7 +2269,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_const_data".to_string(),
             public_module_full_name: None,
@@ -2385,7 +2385,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_no_alias".to_string(),
             public_module_full_name: None,
@@ -2507,7 +2507,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_no_pinvoke_alias".to_string(),
             public_module_full_name: None,
@@ -2716,7 +2716,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_static_default".to_string(),
             public_module_full_name: None,
@@ -2760,7 +2760,7 @@ mod tests {
         asm.class_mut(main).add_interface(idisposable);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: true,
             assembly_name: "export_pe_implements".to_string(),
             public_module_full_name: None,
@@ -2880,7 +2880,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_layout".to_string(),
             public_module_full_name: None,
@@ -3053,7 +3053,7 @@ mod tests {
         asm.new_method(entry_def);
 
         let options = ExportOptions {
-            runtime: DotnetRuntime::Net10,
+            runtime: DotnetRuntime::Net11,
             is_dll: false,
             assembly_name: "pe_e2e_fnptr_field".to_string(),
             public_module_full_name: None,

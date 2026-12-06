@@ -27,7 +27,7 @@ The [Rust example](examples/emit_dll.rs) defines public static methods,
 including a forward call, and writes the verified image to disk.
 
 ```rust
-let image = asm.emit_dll(DotnetRuntime::Net10, "Formulas", Some("Demo.Api"))?;
+let image = asm.emit_dll(DotnetRuntime::Net11, "Formulas", Some("Demo.Api"))?;
 std::fs::write("Formulas.dll", image)?;
 ```
 
@@ -37,7 +37,7 @@ errors are returned as `PeEmissionError`. For a Portable PDB or a custom
 module filename, use `Assembly::verify_for_export` and
 `ExportReadyAssembly::try_render_pe`.
 
-With uv and a .NET 10 SDK installed, run the external crate and its C# caller
+With uv and a .NET 11 SDK installed, run the external crate and its C# caller
 from a checkout.
 
 ```console

@@ -32,7 +32,7 @@ pub struct ArtifactAbiConfig {
 impl Default for ArtifactAbiConfig {
     fn default() -> Self {
         Self {
-            dotnet_runtime: DotnetRuntime::Net10,
+            dotnet_runtime: DotnetRuntime::Net11,
             no_unwind: false,
         }
     }
@@ -58,7 +58,7 @@ impl ArtifactAbiConfig {
         environment: &HashMap<String, String>,
     ) -> Result<Self, ArtifactAbiConfigCaptureError> {
         let dotnet_runtime = match environment.get("DOTNET_VERSION").map(String::as_str) {
-            None | Some("10" | "net10" | "net10.0") => DotnetRuntime::Net10,
+            None | Some("11" | "net11" | "net11.0") => DotnetRuntime::Net11,
             Some("unity" | "unity-netstandard2.1" | "netstandard2.1") => {
                 DotnetRuntime::UnityNetStandard21
             }
@@ -66,7 +66,7 @@ impl ArtifactAbiConfig {
                 return Err(ArtifactAbiConfigCaptureError::InvalidValue {
                     variable: "DOTNET_VERSION",
                     value: value.to_owned(),
-                    expected: "10 or unity-netstandard2.1",
+                    expected: "11 or unity-netstandard2.1",
                 });
             }
         };
@@ -385,7 +385,7 @@ mod tests {
         let mut assembly = Assembly::default();
         assembly.main_module();
         let config = ArtifactAbiConfig::default()
-            .with_dotnet_runtime(DotnetRuntime::Net10)
+            .with_dotnet_runtime(DotnetRuntime::Net11)
             .with_no_unwind(true);
         let encoded = AssemblyArtifact::new(assembly, config.clone())
             .encode()
@@ -521,7 +521,7 @@ mod tests {
         assert_eq!(fields, ["dotnet_runtime", "no_unwind"]);
         assert_eq!(
             error.to_string(),
-            "incompatible artifact ABI configuration; dotnet_runtime: expected Net10, found UnityNetStandard21; \
+            "incompatible artifact ABI configuration; dotnet_runtime: expected Net11, found UnityNetStandard21; \
              no_unwind: expected false, found true"
         );
     }
@@ -593,12 +593,12 @@ mod tests {
     #[test]
     fn environment_snapshot_contains_only_abi_settings() {
         let environment = HashMap::from([
-            ("DOTNET_VERSION".to_owned(), "net10.0".to_owned()),
+            ("DOTNET_VERSION".to_owned(), "net11.0".to_owned()),
             ("NO_UNWIND".to_owned(), "true".to_owned()),
         ]);
 
         let config = ArtifactAbiConfig::from_environment(&environment).unwrap();
-        assert_eq!(config.dotnet_runtime(), DotnetRuntime::Net10);
+        assert_eq!(config.dotnet_runtime(), DotnetRuntime::Net11);
         assert!(config.no_unwind());
     }
 

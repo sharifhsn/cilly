@@ -115,7 +115,7 @@ def main() -> None:
     parser.add_argument("--json", type=Path, required=True)
     args = parser.parse_args()
     adapter = args.adapter.resolve()
-    probe = adapter / "graph-probe/bin/Release/net10.0/GraphProbe.dll"
+    probe = adapter / "graph-probe/bin/Release/net11.0/GraphProbe.dll"
     TARGET.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=TARGET) as tmp:
         data = measure(args.compiler.resolve(), probe, adapter, Path(tmp))

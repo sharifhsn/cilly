@@ -3,7 +3,7 @@
 Build cilly with the Rust nightly pinned in [rust-toolchain.toml](../rust-toolchain.toml).
 Use that toolchain in the consuming crate too. For the first release, pin cilly
 by Git revision or release tag. Cargo obtains the matching runtime-profile crate
-from the same source. The demonstrated managed target is `.NET 10` on Linux
+from the same source. The demonstrated managed target is `.NET 11` on Linux
 x86-64. The Rust backend maintains the `UnityNetStandard21` profile and its
 Unity sample. See the roadmap for the status of additional hosts.
 
