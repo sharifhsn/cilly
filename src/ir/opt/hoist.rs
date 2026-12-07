@@ -108,6 +108,11 @@ pub fn hoist_const_calls(
         return false; // no non-entry block to hoist out of
     }
     let transmute_name = asm.alloc_string("transmute");
+    // Only the Rust backend's const-aggregate materializer produces these calls. Without a
+    // `transmute` method reference there is nothing to find, so skip the walk over every node.
+    if !asm.has_method_ref_named(transmute_name) {
+        return false;
+    }
 
     // 1) Collect distinct `transmute(<const>)` node VALUES that appear in a NON-entry block (so a
     //    const used only in the entry block is left alone). Interned handles make value-equality

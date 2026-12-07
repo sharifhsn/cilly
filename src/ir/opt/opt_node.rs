@@ -84,6 +84,10 @@ pub(crate) fn has_foldable_constant_call(
     returns: &ConstantReturnMap,
     asm: &Assembly,
 ) -> bool {
+    // No constant-returning callee owned by this class means no call can match: skip the tree walk.
+    if !returns.values().any(|(owner, _)| *owner == method.class()) {
+        return false;
+    }
     let blocks: Box<dyn Iterator<Item = &BasicBlock> + '_> = match method.implementation() {
         MethodImpl::MethodBody { blocks, .. } => Box::new(blocks.iter()),
         MethodImpl::RegionBody {
